@@ -1,0 +1,612 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+:root {
+    --sidebar-width-collapsed: 90px;
+    --sidebar-width-expanded: 280px;
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    --bg-color: #f0f2f5;
+    --sidebar-bg: #1a1c23;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-main: #2d3436;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    /* background: linear-gradient(-250deg, rgba(215, 140, 1, 0.382) 40%, rgba(60, 52, 145, 0.293) 65%); */
+    background: linear-gradient(150deg, rgba(120, 172, 255, 0.382) 40%, rgba(255, 196, 86, 0.268) 65%);
+    /* background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%); */
+    background-attachment: fixed;
+    margin: 0;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: var(--sidebar-width-collapsed);
+    height: 95vh;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-right: 5px;
+    border-radius: 40px;
+    /* border-style:; */
+    border: 2px groove #0042f74f;
+    /* background: var(--sidebar-bg); */
+    background: linear-gradient(250deg,rgba(120, 172, 255, 0.382) 20%, rgba(250, 226, 180, 0.527) 30%,rgba(120, 172, 255, 0.382) 60%);
+    color: white;
+    position: fixed;
+    right: 0;
+    top: 0;
+    padding: 30px 0;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1);
+    overflow: hidden;
+    white-space: nowrap;
+    text-shadow: 1px 1px 2px #0000002d;
+}
+
+.sidebar:hover {
+    width: var(--sidebar-width-expanded);
+    box-shadow: -15px 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: 0 0 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.sidebar-header-icon {
+    min-width: var(--sidebar-width-collapsed);
+    text-align: center;
+    font-size: 2rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s;
+}
+
+.sidebar-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px #0000002d;
+    margin: 0;
+    background: radial-gradient(circle, rgb(0, 100, 230) 15%, rgba(60, 52, 145, 0.612) 65%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;   
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateX(10px);
+}
+
+.sidebar:hover .sidebar-header h2 {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sidebar-menu {
+    margin-top: 30px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    color: #145ab5;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 5px solid transparent;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.sidebar-menu a i {
+    min-width: var(--sidebar-width-collapsed);
+    text-align: center;
+    font-size: 1.4rem;
+    transition: all 0.3s;
+}
+
+.sidebar-menu a span {
+    font-size: 1.1rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(15px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sidebar:hover .sidebar-menu a span {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgb(17, 17, 17);
+    border-right-color: #667eea;
+}
+
+.sidebar-menu a:hover i,
+.sidebar-menu a.active i {
+    color: #667eea;
+    transform: scale(1.1);
+}
+
+/* Main Content */
+.main-content {
+    margin-right: var(--sidebar-width-collapsed);
+    padding: 50px;
+    width: 100%;
+    min-height: 100vh;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-section {
+    margin-bottom: 60px;
+    animation: fadeInDown 1s;
+}
+
+.header-section h1 {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 2.5rem;
+}
+
+/* Game Cards */
+.cards-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s;
+}
+
+.game-card {
+    /* background: var(--card-bg); */
+    background: linear-gradient(250deg, rgba(186, 186, 255, 0.108) 15%, rgba(191, 211, 255, 0.411) 40%, rgba(205, 216, 255, 0.164) 65%);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 30px;
+    width: 280px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.248),
+    10px -20px 40px rgba(153, 153, 255, 0.227) ;
+}
+
+.animate_challenge_name{
+    transition: all 0.2s;
+    transform: rotateZ(-50deg);
+    position:absolute;
+    top: 4%; 
+    right: 30%;
+    min-width: 300px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #ffc97851 40%, #7db2fd89 70%);
+    padding: 17px 60px 4px 60px; 
+    backdrop-filter: blur(30px);
+    border-radius: 10%;
+    font-size: medium;
+    text-wrap: nowrap;
+    font-weight:800;
+    box-shadow: 2px 10px 50px rgba(30, 30, 30, 0.44);
+}
+
+.animate_challenge_name p{
+    color: #000;
+}
+
+/* .animate_challenge_name{
+    transition: all 0.2s;
+    transform: rotateZ(-50deg);
+    position:fixed;
+    top: 4%; 
+    left: -11%;
+    margin-top: 10px;
+    background:linear-gradient(150deg, rgba(0, 145, 222, 0.382) 40%, rgba(173, 243, 255, 0.4) 65%);
+    padding: 5px 20px 5px 20px; 
+    backdrop-filter: blur(30px);
+    border-radius: 10%;
+    font-size: small;
+    font-weight: bolder;
+    box-shadow: 2px 10px 20px rgba(18, 18, 18, 0.398);
+} */
+
+.creation-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.creation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    border-color: #667eea;
+}
+
+.creation-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.creation-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.game-card img {
+    width: fit-content;
+    height: 120px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    object-fit: contain;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.game-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.game-card p {
+    color: #636e72;
+    font-size: 0.9rem;
+}
+
+/* Modal Styling */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.options-modal {
+    background: rgba(255, 255, 255, 0.859);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 40px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    animation: zoomIn 0.5s;
+}
+
+.option-item {
+    background: rgba(248, 249, 250, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.option-item:hover:not(.disabled) {
+    background: #fff;
+    border-color: #667eea;
+    transform: scale(1.02);
+}
+
+.option-item.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+.option-info {
+    text-align: right;
+}
+
+.option-info h4 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.option-info span {
+    font-size: 0.85rem;
+    color: #636e72;
+}
+
+.badge-pro {
+    background: #ffeaa7;
+    color: #d63031;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.btn-close-modal {
+    margin-top: 20px;
+    background: #dfe6e9;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Iframe & Close Button */
+iframe#gameFrame {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 3000;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.close-game-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 3001;
+    background: #ff7675;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 10px 20px rgba(255, 118, 117, 0.3);
+    transition: 0.3s;
+}
+
+.close-game-btn:hover {
+    background: #d63031;
+    transform: scale(1.05);
+}
+
+/* Teacher Page Enhanced Styles */
+.teacher-container {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 50px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.06);
+    animation: fadeIn 1s;
+}
+
+.form-section {
+    margin-bottom: 40px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.form-section:hover {
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.08);
+    border-color: rgba(102, 126, 234, 0.3);
+    transform: translateY(-3px);
+}
+
+/* Enhanced Input Fields */
+.form-control,
+.form-select {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 1rem;
+    color: #2d3436;
+    background: rgba(248, 250, 252, 0.7);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #667eea;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    outline: none;
+}
+
+.form-label {
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+/* Input Group Enhancements */
+.input-group-text {
+    border: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.input-group .form-control:focus {
+    z-index: 3;
+}
+
+/* Word Entry Card Styling */
+.word-entry {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    padding: 25px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.word-entry::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--primary-gradient);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.word-entry:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+.word-entry:hover::before {
+    opacity: 1;
+}
+
+.btn-outline-primary {
+    border: 2px solid #667eea;
+    color: #667eea;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-pro {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 12px 25px rgba(102, 126, 234, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-pro::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: 0.5s;
+}
+
+.btn-pro:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(102, 126, 234, 0.5);
+    color: white;
+}
+
+.btn-pro:hover::after {
+    left: 150%;
+}
+
+.challenge-type-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    border: 2px solid #edf2f7 !important;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.challenge-type-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--primary-gradient);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.4s ease;
+}
+
+.challenge-type-card:hover {
+    transform: translateY(-8px);
+    border-color: #667eea !important;
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
+}
+
+.challenge-type-card.active {
+    border-color: transparent !important;
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.35);
+}
+
+.challenge-type-card.active::before {
+    opacity: 1;
+}
+
+.challenge-type-card.active i,
+.challenge-type-card.active h4,
+.challenge-type-card.active p {
+    color: white !important;
+}

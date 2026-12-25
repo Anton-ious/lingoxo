@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linguist Dashboard - Pro</title>
+    <link rel="icon" href="./images/linguist.jpeg">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-brain sidebar-header-icon"></i>
+            <h2>Linguist Pro</h2>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="active" id="homeLink" onclick="showPage('home')"><i class="fas fa-th-large"></i>
+                <span>الرئيسية</span></a>
+            <a href="#" id="teacherLink" onclick="showPage('teacher')"><i class="fas fa-chalkboard-teacher"></i>
+                <span>معلم محترف</span></a>
+            <a href="#" id="settingsLink" onclick="showPage('settings')"><i class="fas fa-contact-card"></i>
+                <span>الاعدادات</span></a>
+        </div>
+    </div>
+
+    <div class="main-content" id="homePage">
+        <div class="header-section">
+            <h1>مرحباً بك، أيها المبدع!</h1>
+            <p>اختر عالمك المفضل وابدأ رحلة التعلم التنافسية والممتعة.</p>
+        </div>
+
+        <div class="cards-container">
+            <!-- Linguist Card -->
+            <div class="game-card animate__animated animate__fadeInUp" id="Arabic_challenges"
+                style="animation-delay: 0s;" onclick="openGameOptions('arabic')">
+                <div class="animate_challenge_name">
+                    <p class="anm_1">
+                     اللغة العربية
+                    </p>
+                </div>
+                <img src="./images/linguist.jpeg" alt="Linguist Logo">
+                <h3>Linguist</h3>
+                <p>تحدي الكلمات والذكاء اللغوي</p>
+                <hr>
+                <p class="arabic_challenge">
+                    <center>تحدى اللغة العربية</center>
+                </p>
+            </div>
+
+            <!-- Linguist Card English-->
+            <div class="game-card animate__animated animate__fadeInUp" style="animation-delay: 0s;"
+                id="English-challenges" onclick="openGameOptions('english')">
+                <div class="animate_challenge_name">
+                    <p>
+                        English Language
+                    </p>
+                </div>
+                <img src="./images/linguist.jpeg" alt="Linguist Logo">
+                <h3>Linguist</h3>
+                <p>Word and Language Intelligence Challenge</p>
+                <hr>
+                <p class="English_challenge">
+                    <center>English language challenge</center>
+                </p>
+            </div>
+
+            <!-- Placeholder Card -->
+            <div class="game-card animate__animated animate__fadeInUp"
+                style="animation-delay: 0.2s; opacity: 0.7; cursor: default;">
+                <div
+                    style="width: 120px; height: 120px; background: #eee; border-radius: 20px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-lock fa-3x" style="color: #ccc;"></i>
+                </div>
+                <h3>عالم الرياضيات</h3>
+                <p>قريباً في التحديث القادم</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content" id="teacherPage" style="display: none;">
+        <div class="header-section">
+            <h1>معلم محترف <span class="badge badge-primary" style="font-size: 1rem; vertical-align: middle;">Linguist
+                    Pro</span></h1>
+            <p>ابتكر تحدياتك الخاصة وشاركها مع طلابك بطريقة تفاعلية.</p>
+        </div>
+
+        <div class="teacher-container">
+            <!-- Choice of Challenge Type -->
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <div id="quickType" class="card challenge-type-card p-4 text-center border-2 active"
+                        onclick="selectChallengeType('quick')">
+                        <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+                        <h4 class="font-weight-bold">تحدي سريع</h4>
+                        <p class="text-muted small">إنشاء كلمات بمستوى صعوبة موحد وبسيط.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div id="deepType" class="card challenge-type-card p-4 text-center border-2"
+                        onclick="selectChallengeType('deep')">
+                        <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                        <h4 class="font-weight-bold">تحدي عميق</h4>
+                        <p class="text-muted small">توزيع الكلمات على 9 مستويات مع نقاط اجتياز محددة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h4 class="mb-4 font-weight-bold text-primary"><i class="fas fa-info-circle ml-2"></i> بيانات التحدي
+                </h4>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">اسم المادة / التحدي</label>
+                        <input type="text" id="subjectName" class="form-control"
+                            placeholder="مثال: لغة عربية - الصف السادس">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">وصف قصير</label>
+                        <input type="text" id="subjectDesc" class="form-control"
+                            placeholder="مثال: مراجعة الوحدة الأولى">
+                    </div>
+                </div>
+
+                <!-- Target Scores for Deep Challenge -->
+                <div id="targetScoresContainer" class="mt-3 p-3 bg-light rounded" style="display: none;">
+                    <label class="form-label text-primary font-weight-bold"><i class="fas fa-trophy ml-1"></i> نقاط
+                        الاجتياز للمستويات (Target Scores)</label>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="small">مستوى 1-3</label>
+                            <input type="number" id="targetScore1" class="form-control form-control-sm" value="50">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="small">مستوى 4-6</label>
+                            <input type="number" id="targetScore2" class="form-control form-control-sm" value="150">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="small">مستوى 7-9</label>
+                            <input type="number" id="targetScore3" class="form-control form-control-sm" value="300">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="wordsContainer">
+                <!-- Word fields will be added here -->
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-primary px-4 py-2 mb-4" style="border-radius: 12px;"
+                    onclick="addNewWordField()">
+                    <i class="fas fa-plus-circle ml-1"></i> إضافة كلمة جديدة
+                </button>
+                <br>
+                <button class="btn-pro" onclick="generateLinguist()">
+                    <i class="fas fa-magic ml-1"></i> ابتكر Linguist
+                </button>
+            </div>
+        </div>
+
+        <div class="" id="settingspage">
+            <div class="header-section">
+                <h1>معلم محترف <span class="badge badge-primary"
+                        style="font-size: 1rem; vertical-align: middle;">Linguist Pro</span></h1>
+                <p>ابتكر تحدياتك الخاصة وشاركها مع طلابك بطريقة تفاعلية.</p>
+            </div>
+            <!-- Settings content will go here -->
+
+        </div>
+
+        <!-- My Creations Section -->
+        <div class="mt-5">
+            <h3 class="mb-4 font-weight-bold"><i class="fas fa-folder-open text-warning ml-2"></i> ابتكاراتي</h3>
+            <div id="creationsList" class="row">
+                <!-- Creations will be listed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode Selection Modal -->
+    <div class="modal-overlay" id="optionsModal">
+        <div class="options-modal">
+            <h2 class="mb-4 font-weight-bold" id="choose-mode">اختر نمط اللعب</h2>
+
+            <div class="option-item" onclick="launchGame('ai')">
+                <div class="d-flex align-items-center">
+                    <div class="icon-box ml-3" style="background: #e3f2fd; padding: 15px; border-radius: 15px;">
+                        <i class="fas fa-robot fa-2x" style="color: #2196f3;"></i>
+                    </div>
+                    <div class="option-info">
+                        <h4 id="challenge-ai">تحدي الذكاء الاصطناعي</h4>
+                        <span id="play-against-com">العب ضد الكمبيوتر وطور مهاراتك</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left text-muted"></i>
+            </div>
+
+            <div class="option-item disabled">
+                <div class="d-flex align-items-center">
+                    <div class="icon-box ml-3" style="background: #f3e5f5; padding: 15px; border-radius: 15px;">
+                        <i class="fas fa-users fa-2x" style="color: #9c27b0;"></i>
+                    </div>
+                    <div class="option-info">
+                        <h4 id="player-against-player">لاعب ضد لاعب</h4>
+                        <span id="soon">قريباً - قيد التطوير</span>
+                    </div>
+                </div>
+                <span class="badge-pro">COMING SOON</span>
+            </div>
+
+            <button class="btn-close-modal" id="close" onclick="closeGameOptions()">إلغاء</button>
+        </div>
+    </div>
+
+    <button class="close-game-btn" id="closeGameBtn" onclick="closeGame()">
+        <i class="fas fa-times-circle"></i> إغلاق والعودة
+    </button>
+    <iframe id="gameFrame"></iframe>
+
+    <script>
+        function showPage(pageId) {
+            document.getElementById('homePage').style.display = pageId === 'home' ? 'block' : 'none';
+            document.getElementById('teacherPage').style.display = pageId === 'teacher' ? 'block' : 'none';
+            document.getElementById('settingspage').style.display = pageId === 'settings' ? 'block' : 'none';
+
+            const homeLink = document.getElementById('homeLink');
+            const teacherLink = document.getElementById('teacherLink');
+            const settingsLink = document.getElementById('settingsLink');
+
+            if (pageId === 'home') {
+                homeLink.classList.add('active');
+                teacherLink.classList.remove('active');
+                settingsLink.classList.remove('active');
+
+            } else if (pageId === 'settings') {
+                settingsLink.classList.add('active');
+                homeLink.classList.remove('active');
+                teacherLink.classList.remove('active');
+            } else {
+                teacherLink.classList.add('active');
+                homeLink.classList.remove('active');
+                settingsLink.classList.remove('active');
+
+                if (document.getElementById('wordsContainer').children.length === 0) {
+                    addNewWordField();
+                }
+                loadCreations();
+            }
+        }
+
+        var choosemode = document.getElementById("choose-mode");
+        var challengeai = document.getElementById("challenge-ai")
+        var playagainstcom = document.getElementById("play-against-com")
+        var playeragainstplayer = document.getElementById("player-against-player")
+        var soon = document.getElementById("soon")
+        var Close = document.getElementById("close")
+        var selectedLang = 'arabic'; // default
+        function openGameOptions(id) {
+            selectedLang = id; // remember which language was chosen
+            localStorage.setItem('selected_language', id); // persist for the iframe
+            if (id === 'arabic') {
+                choosemode.innerText = "اختر نمط اللعب";
+                challengeai.innerText = "تحدي الذكاء الاصطناعي";
+                playagainstcom.innerText = "العب ضد الكمبيوتر وطور مهاراتك";
+                playeragainstplayer.innerText = "لاعب ضد لاعب";
+                soon.innerText = "قريباً - قيد التطوير";
+                Close.innerText = "إغلاق";
+            } else if (id === 'english') {
+                choosemode.innerText = "Choose the game mode";
+                challengeai.innerText = "Artificial Intelligence Challenge";
+                playagainstcom.innerText = "Play against the computer and develop your skills";
+                playeragainstplayer.innerText = "Player versus player";
+                soon.innerText = "Coming soon - under development";
+                Close.innerText = "Close";
+            }
+            document.getElementById('optionsModal').style.display = 'flex';
+        }
+
+        function closeGameOptions() {
+            document.getElementById('optionsModal').style.display = 'none';
+        }
+
+        function launchGame(mode) {
+            if (mode === 'pvp') return;
+
+            // Clear custom mode flag when launching standard game
+            localStorage.removeItem('active_linguist_custom');
+
+            const frame = document.getElementById('gameFrame');
+            const closeBtn = document.getElementById('closeGameBtn');
+
+            // Pass the chosen language to the game iframe via query param
+            frame.src = 'play-ai.html?lang=' + selectedLang;
+            frame.style.display = 'block';
+            closeBtn.style.display = 'block';
+            closeGameOptions();
+        }
+
+        function closeGame() {
+            const frame = document.getElementById('gameFrame');
+            const closeBtn = document.getElementById('closeGameBtn');
+            frame.src = '';
+            frame.style.display = 'none';
+            closeBtn.style.display = 'none';
+        }
+
+        let wordCount = 0;
+        let currentChallengeType = 'quick';
+
+        function selectChallengeType(type) {
+            currentChallengeType = type;
+            document.getElementById('quickType').classList.toggle('active', type === 'quick');
+            document.getElementById('deepType').classList.toggle('active', type === 'deep');
+            document.getElementById('targetScoresContainer').style.display = type === 'deep' ? 'block' : 'none';
+
+            const levelSelectors = document.querySelectorAll('.word-level-container');
+            levelSelectors.forEach(el => el.style.display = type === 'deep' ? 'block' : 'none');
+        }
+
+        function addNewWordField() {
+            wordCount++;
+            const container = document.getElementById('wordsContainer');
+            const div = document.createElement('div');
+            div.className = 'word-entry p-3 mb-3 border rounded animate__animated animate__fadeIn';
+            div.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="font-weight-bold text-secondary mb-0">الكلمة #${wordCount}</h5>
+                    <div class="word-level-container" style="display: ${currentChallengeType === 'deep' ? 'block' : 'none'};">
+                        <select class="form-select form-select-sm word-level" style="width: 120px; border-radius: 8px; border: 1px solid #667eea;">
+                            <option value="1">المستوى 1</option>
+                            <option value="2">المستوى 2</option>
+                            <option value="3">المستوى 3</option>
+                            <option value="4">المستوى 4</option>
+                            <option value="5">المستوى 5</option>
+                            <option value="6">المستوى 6</option>
+                            <option value="7">المستوى 7</option>
+                            <option value="8">المستوى 8</option>
+                            <option value="9">المستوى 9</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger border-0" onclick="this.parentElement.parentElement.remove()"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">الكلمة الأساسية</label>
+                        <input type="text" class="form-control main-word" placeholder="مثال: العلم">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">المعنى</label>
+                        <input type="text" class="form-control word-meaning" placeholder="مثال: المعرفة">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">المضاد</label>
+                        <input type="text" class="form-control word-opposite" placeholder="مثال: الجهل">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">المفرد</label>
+                        <input type="text" class="form-control word-singular" placeholder="مفرد الكلمة">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">الجمع</label>
+                        <input type="text" class="form-control word-plural" placeholder="جمع الكلمة">
+                    </div>
+                </div>
+                <div class="mt-3 p-3 bg-light rounded">
+                    <label class="form-label text-primary font-weight-bold"><i class="fas fa-quote-right ml-1"></i> الجمل التعليمية (2 صحيحة و 3 خاطئة للتحدي النهائي)</label>
+                    <div class="row">
+                        <div class="col-md-12 mb-2">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-success text-white"><i class="fas fa-check"></i></span>
+                                <input type="text" class="form-control sentence-correct-1" placeholder="الجملة الصحيحة الأولى (يجب أن تحتوي على الكلمة)">
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-2">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-success text-white"><i class="fas fa-check"></i></span>
+                                <input type="text" class="form-control sentence-correct-2" placeholder="الجملة الصحيحة الثانية">
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-2">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-danger text-white"><i class="fas fa-times"></i></span>
+                                <input type="text" class="form-control sentence-wrong-1" placeholder="الجملة الخاطئة الأولى (نحوياً أو دلالياً)">
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-2">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-danger text-white"><i class="fas fa-times"></i></span>
+                                <input type="text" class="form-control sentence-wrong-2" placeholder="الجملة الخاطئة الثانية">
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-2">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-danger text-white"><i class="fas fa-times"></i></span>
+                                <input type="text" class="form-control sentence-wrong-3" placeholder="الجملة الخاطئة الثالثة">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 p-3 bg-light rounded">
+                    <label class="form-label text-muted small"><i class="fas fa-lightbulb ml-1"></i> خيارات إضافية للتحدي (اختياري لجعل التحدي أصعب)</label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control form-control-sm mb-2 distractor-1" placeholder="خيار خاطئ 1">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" class="form-control form-control-sm mb-2 distractor-2" placeholder="خيار خاطئ 2">
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function generateLinguist() {
+            const subjectName = document.getElementById('subjectName').value;
+            const subjectDesc = document.getElementById('subjectDesc').value;
+
+            if (!subjectName) {
+                alert('يرجى إدخال اسم المادة أولاً!');
+                return;
+            }
+
+            const wordEntries = document.querySelectorAll('.word-entry');
+            const customData = {
+                id: Date.now(),
+                type: currentChallengeType,
+                subject: subjectName,
+                description: subjectDesc,
+                targetScores: currentChallengeType === 'deep' ? {
+                    level1_3: parseInt(document.getElementById('targetScore1').value) || 50,
+                    level4_6: parseInt(document.getElementById('targetScore2').value) || 150,
+                    level7_9: parseInt(document.getElementById('targetScore3').value) || 300
+                } : null,
+                words: []
+            };
+
+            let allValid = true;
+            wordEntries.forEach(entry => {
+                const word = entry.querySelector('.main-word').value;
+                const meaning = entry.querySelector('.word-meaning').value;
+                const opposite = entry.querySelector('.word-opposite').value;
+                const singular = entry.querySelector('.word-singular').value;
+                const plural = entry.querySelector('.word-plural').value;
+                const level = entry.querySelector('.word-level') ? entry.querySelector('.word-level').value : 1;
+                const d1 = entry.querySelector('.distractor-1').value;
+                const d2 = entry.querySelector('.distractor-2').value;
+
+                const correctSentences = [];
+                const wrongSentences = [];
+
+                for (let i = 1; i <= 2; i++) {
+                    const s = entry.querySelector(`.sentence-correct-${i}`).value;
+                    if (s) correctSentences.push(s);
+                }
+                for (let i = 1; i <= 3; i++) {
+                    const s = entry.querySelector(`.sentence-wrong-${i}`).value;
+                    if (s) wrongSentences.push(s);
+                }
+
+                if (word && meaning) {
+                    if (correctSentences.length < 2 || wrongSentences.length < 3) {
+                        allValid = false;
+                        alert(`الكلمة "${word}" تحتاج إلى جملتين صحيحتين و3 جمل خاطئة!`);
+                        return;
+                    }
+                    customData.words.push({
+                        word, meaning, opposite, singular, plural,
+                        level: parseInt(level),
+                        correctSentences,
+                        wrongSentences,
+                        distractors: [d1, d2].filter(d => d)
+                    });
+                }
+            });
+
+            if (!allValid) return;
+            if (customData.words.length === 0) {
+                alert('يرجى إضافة كلمة واحدة على الأقل!');
+                return;
+            }
+
+            let creations = JSON.parse(localStorage.getItem('linguist_creations') || '[]');
+            creations.push(customData);
+            localStorage.setItem('linguist_creations', JSON.stringify(creations));
+
+            alert('تم ابتكار الـ Linguist بنجاح!');
+            loadCreations();
+
+            // Reset form
+            document.getElementById('subjectName').value = '';
+            document.getElementById('subjectDesc').value = '';
+            document.getElementById('wordsContainer').innerHTML = '';
+            wordCount = 0;
+            addNewWordField();
+        }
+
+        function loadCreations() {
+            const creationsList = document.getElementById('creationsList');
+            const creations = JSON.parse(localStorage.getItem('linguist_creations') || '[]');
+
+            if (creations.length === 0) {
+                creationsList.innerHTML = '<div class="col-12 text-center p-5 text-muted">لا توجد ابتكارات حالياً. ابدأ بابتكار أول تحدٍ لك!</div>';
+                return;
+            }
+
+            creationsList.innerHTML = '';
+            creations.forEach(c => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 mb-4 animate__animated animate__fadeIn';
+                const typeBadge = c.type === 'deep' ?
+                    '<span class="creation-badge bg-primary text-white"><i class="fas fa-brain"></i> عميق</span>' :
+                    '<span class="creation-badge bg-warning text-dark"><i class="fas fa-bolt"></i> سريع</span>';
+                const accentColor = c.type === 'deep' ? '#667eea' : '#f6ad55';
+
+                col.innerHTML = `
+                    <div class="creation-card h-100 d-flex flex-column" style="border-top: 4px solid ${accentColor};">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <img src="./images/linguist.jpeg" class="creation-logo">
+                            ${typeBadge}
+                        </div>
+                        <div class="mb-3">
+                            <h5 class="font-weight-bold text-dark mb-1">${c.subject}</h5>
+                            <p class="small text-muted mb-0" style="height: 36px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">${c.description || 'تحدي لغوي مبتكر'}</p>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 p-2 bg-light rounded-pill" style="font-size: 0.75rem;">
+                            <span class="me-auto"><i class="fas fa-list-ol text-primary me-1"></i> ${c.words.length} كلمات</span>
+                            ${c.type === 'deep' ? `<span><i class="fas fa-trophy text-warning me-1"></i> هدف: ${c.targetScores.level7_9}</span>` : ''}
+                        </div>
+                        <div class="mt-auto d-flex gap-2">
+                            <button class="btn btn-primary btn-sm flex-grow-1 py-2" style="border-radius: 12px; font-weight: 600;" onclick="launchCustomGame(${c.id})">
+                                <i class="fas fa-play-circle me-1"></i> ابدأ التحدي
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm px-3" style="border-radius: 12px;" onclick="deleteCreation(${c.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                creationsList.appendChild(col);
+            });
+        }
+
+        function deleteCreation(id) {
+            if (!confirm('هل أنت متأكد من حذف هذا الابتكار؟')) return;
+            let creations = JSON.parse(localStorage.getItem('linguist_creations') || '[]');
+            creations = creations.filter(c => c.id !== id);
+            localStorage.setItem('linguist_creations', JSON.stringify(creations));
+            loadCreations();
+        }
+
+        function launchCustomGame(id) {
+            const creations = JSON.parse(localStorage.getItem('linguist_creations') || '[]');
+            const creation = creations.find(c => c.id === id);
+            if (!creation) return;
+
+            localStorage.setItem('active_linguist_custom', JSON.stringify(creation));
+
+            const frame = document.getElementById('gameFrame');
+            const closeBtn = document.getElementById('closeGameBtn');
+
+            frame.src = 'play-ai.html?custom=true';
+            frame.style.display = 'block';
+            closeBtn.style.display = 'block';
+        }
+
+        // Initialize
+        window.onload = () => {
+            loadCreations();
+        };
+    </script>
+
+</body>
+
+</html>
